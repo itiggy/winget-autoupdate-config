@@ -34,7 +34,6 @@ AdrienCros.Avash
 advaith.CurrencyConverterPowerToys
 aelassas.Servy
 AES256Afro.VideoKidnapper
-AetherSDR.AetherSDR
 AffluentLabs.ZestSSH
 agavra.tuicr
 AgentCard.AICatalog
@@ -75,6 +74,7 @@ Alibaba.Yuque
 ALMARFELD.FolderWatch
 AlpaslanBek.Promptline
 AlphaTheta.rekordbox
+altair-graphql.altair
 AmanHarwara.Altus
 AmanThanvi.noctty
 AmariahAK.AtlarixCLI
@@ -86,7 +86,6 @@ AmneziaVPN.AmneziaVPN
 AnalyseDeCircuit.OxideTerm
 Anchore.Syft
 Andekan.Kinship
-anglee0323.AntigravityToolsLite
 angr.angr-management
 AniDavid.AutoLangSwitcher
 AnInsomniacy.Aria2Next
@@ -99,7 +98,6 @@ Anthropic.ClaudeCode
 Anthropic.ClaudeScience
 AnyDesk.AnyDesk
 Anysphere.Cursor
-AppControlLabs.AppControlSetup
 Appest.Dida
 Apple.WindowsMigrationAssistant
 AppWork.JDownloader
@@ -171,14 +169,13 @@ Axonara.Searchmonkey
 Axure.AxureRP.10
 AYAMIM.AwaCut
 Azzurro.Azzurro
-Baidu.Comate
 Baidu.DuMate
 Baidu.KuKuAI
 Balena.BalenaCLI
+Balena.Etcher
 Bambulab.Bambustudio
 Bananify.Blanc
 BandBinder.BandBinder
-Barracuda.SecureEdgeAgent
 BatchyAndFriends.Batchy
 bcssov.IronyModManager
 Bdrive.RcloneView
@@ -231,6 +228,7 @@ Brave.Brave*
 Brave.BraveOrigin
 Brave.BraveOrigin.Nightly
 Breizhzion.JustMakeQ
+Breizhzion.NoiseCrypt
 BRFTech.filex
 BridgeCommunications.AskClyde
 BrightPilot.BrightPilot
@@ -285,7 +283,6 @@ cebby2420.VIADesktop
 CedricLouvrier.Pinga
 Celsys.ClipStudioPaint
 CentStudio.CentBrowser
-CertifyTheWeb.CertifySSLManager
 Certyneo.Reader
 chad3814.Zenvik
 chad3814.ZenvikGUI
@@ -310,7 +307,6 @@ Cindy.Cindy.CN
 CirclebackAI.Circleback
 CircleCI.CLI
 CISDI.Qingtui
-Citadel5-JP.GS-Calc
 CitroLabs.EgoLite
 CKopoer.BiliSail
 CleverCat.CleverCoder
@@ -336,7 +332,7 @@ codehex.Neo-cowsay
 Codeium.Windsurf
 Codemao.TurtleEditor.1
 Coder.Coder
-CodeZeno.ClaudeCodeUsageMonitor
+CodingWondersSoftware.DISMTools.Preview
 CognitionAI.DevinCLI
 CognitionAI.DevinDesktop
 Cojudge.Cojudge
@@ -399,6 +395,7 @@ danyblitz-bit.PdfMetaClean
 danyblitz-bit.PhotoMetaClean
 danyblitz-bit.SiteAuditor
 DaouTech.DaouMessenger
+darkautism.PS3TrophyIsGood
 darrenprx.lolPing
 daruyanagi.XTimelineViewer
 Databricks.DatabricksCLI
@@ -410,7 +407,6 @@ DataTools.CATCLI
 DavidEngelhart.Termpolis
 DavidVKimball.Zeku
 DayuanJiang.PecoFence
-DBeaver.DBeaver.Community
 dbtLabs.dbt-core
 DBVis.DBVisualizer
 Dcouple.Grain
@@ -466,6 +462,7 @@ DMXProSales.DMXCore100
 Docker.Agent
 Docker.DockerDesktop
 Docker.sbx
+DockHub.DockHub
 Doist.Todoist
 DoltHub.Dolt
 domcyrus.RustNet
@@ -492,8 +489,7 @@ DWANGO.NAIR.experimental
 Dyne.CJIT
 DynoTable.DynoTable
 EarendilWorks.pi
-Eassos.DiskGenius
-EastMoney.Choice
+EazyMake.EazyMake
 EclipseAdoptium.Temurin.27.JDK
 EclipseAdoptium.Temurin.27.JRE
 EclipseFoundation.SUMO
@@ -508,6 +504,7 @@ eldriic.WisperKit
 electerm.electerm
 ElectronicArts.EADesktop
 ElementLabs.Bionic
+ElementLabs.LMStudio
 EligianLabs.PIICrawlerCLI
 Elinesoft.XTester
 ElroiTheCreator.HolyBible
@@ -516,7 +513,6 @@ EmanueleMicheletti.Proxelar
 emoacht.Monitorian
 EmreO33.Snag
 EngageHealth.EngageAgent
-ente-io.photos-desktop
 Envarly.Envarly
 eParaksts.eParakstitajs
 EpicGames.EpicOnlineServices
@@ -533,7 +529,6 @@ Espressif.EIM-CLI
 Estmob.SendAnywhere
 eTeks.SweetHome3D
 EtherAura.Kartend
-Eumenes.HOSMeeting
 Everbridge.Everbridge360
 EvercraftLabs.Maestri
 Evernote.Evernote
@@ -572,6 +567,7 @@ FinalWire.AIDA64*
 fjrevoredo.MiniDiarium
 FlawlessWidescreen.FlawlessWidescreen
 Flexoptix.FlexoptixApp
+floatpane.matcha
 Flowscripter.example-cli
 Flowscripter.example-host-application
 Flowscripter.flowscripter-io-cli
@@ -605,7 +601,6 @@ Futuremark.FuturemarkSystemInfo
 GaijinNetwork.WarThunder
 GallitoMZ.CapsNotify
 GAM-Team.gam.Portable
-Game1024.OpenSpeedy
 GaoyangZhang.RivonClaw
 gaozhangmin.BoxPlayer
 Gardener.gardenctl
@@ -627,6 +622,7 @@ gg.ai.ggcode-desktop
 ggml.llamacpp
 Ghostshadowplays.GhostyTools
 Git.MinGit
+Gitea.Runner
 GitHub.cli
 GitHub.Copilot
 GitHub.Copilot.Prerelease
@@ -693,10 +689,8 @@ hatayama.uloop
 HaystackSoftware.Arq
 hazeliscoding.XIVVault
 HDDGURU.HDDRawCopyTool
-hellodigua.ChatLab
 Herdr.HerdrCore
 HeroicGamesLauncher.GOGDL
-HetaProject.HetaCompiler
 Hetman.DataRecoveryPack
 HetznerCloud.CLI
 Hexler.TouchOSC
@@ -708,7 +702,6 @@ HikariHasegawa.VersoCon
 HiroyukiFuruno.katana-desktop
 HKUDS.DeepTutor
 hMailServer.hMailServer
-HMCL.HMCL.Stable
 Holepunch.Keet
 holland-built.Bloxsmith
 HolographicHat.YaeAchievement
@@ -747,19 +740,16 @@ Imperium42.Echophrase
 ImputNet.Helium
 Inbjo.MirrorProxy
 incldue.CineFlow
-IndigoByte.DrExplain
 infisical.infisical
 InfoCert.InfocertSignDesktop
 Infracost.Infracost
 inspoaibox.Mshell
 IntegrIT.Hackolade
-Intel.FortranCompiler
-Intel.oneMKL
 Intel.PresentMon
 Intel.PresentMon.Console
 IntelligentEditing.PerfectIt
+InterceptSuite.ProxyBridge
 InternetData.CLI
-InternetData.Mmdb
 InTheLoop.LoopEmail.Beta
 Invowk.Invowk
 IPVanish.IPVanish
@@ -781,6 +771,7 @@ JannisX11.Blockbench
 jannskiee.floe
 janosmiko.lfk
 JanProchazka.dbgate
+Japplis.Discotheek
 JaretVarn.hyperdu
 JaroslavSafar.BrowserGammaFix
 JasonWei512.code-radio-cli
@@ -802,7 +793,6 @@ JetBrains.Toolbox
 JFrog.Cli
 JFrog.Conan
 JGraph.Draw
-Jianjing.XLJSCI
 JiLuo.Xterminal
 JimLiu.BaoCut.CPU
 JimLiu.BaoCut.CUDA
@@ -815,6 +805,7 @@ jm2.Tributary
 JoernBerkefeld.SFMCDataLoader
 JollyJive.NexPinger
 joncampbell123.DOSBox-X
+JPEXS.FFDec
 JRpersonal.STReborn
 juddisjudd.bawkterm
 juejijianghuaa.CoDock
@@ -904,7 +895,6 @@ KIDASASoftware,Inc.MilestonesProfessional2025
 kimhwan.ScreenRecorder
 kimmansur.Gaugely
 Kingsoft.KDocs
-Kingsoft.Lingxi
 Kingsoft.PowerWord
 Kingsoft.WPSOffice.x64
 kipergrof.ShortcutForge
@@ -932,8 +922,6 @@ LAIJiangFeng.Fynvra
 Langdock.Langdock
 Langflow.Langflow
 lanxiuyun.Catrace
-Lean.Elan
-Ledgerful.Ledgerful
 LeenHawk.GPROXY.CLI
 LeenHawk.GPROXY.Desktop
 lemueldls.typbase
@@ -950,6 +938,7 @@ LieberLieber.LemonTree.Connect.Jama
 LieberLieber.LemonTree.Connect.Polarion
 LifetimeLabs.PrivacyNotes
 LightBurnSoftware.LightBurn
+lightspark.lightspark
 LightZoneProject.LightZone
 likehao19.InkNote
 lilcham1.Encore
@@ -959,16 +948,17 @@ LinearOrbit.Linear
 Ling0727.QualityScalerGo.Cpu
 Lingbao.EasyClaw
 LingCore.WinShun
-LinklyAI.LinklyAI
 LinwoodCloud.Butterfly.Nightly
 Lirikpro.Zush
 LittleTijn.SpookyView
 LiveKit.LiveKitCLI
 LIXianSenQwQ.Nomo
 LLVM.LLVM
+llxisdsh.ConstAPI
 Loafer19.Vivi
 LobeHub.LobeHub
 Lody.Lody
+Logic647.MemorySQL
 Logitech.*
 Logitech.GHUB
 Logitech.OptionsPlus
@@ -984,7 +974,6 @@ LoreoInc.Loreo
 LovelessCodes.StoryForge
 Lucanepa.OpenVolley
 Lucen.LucenTimeline
-LucidLink.LucidLink
 LudoTechnologies.Hiroba
 LuisPater.CLIProxyAPI
 LukeWeaver.sshc
@@ -996,8 +985,6 @@ luqiangbo.DockMapper
 LutzRoeder.Netron
 luynrs.justray
 Lynricsy.OneSSH
-M-Igashi.mp3rgain
-M-Igashi.mp3rgui
 M4elstr0m.gophoner
 M5Dev.OpenROM
 MaaAssistantArknights.MaaAssistantArknights
@@ -1020,12 +1007,12 @@ MASTERPANEL.OpenDesktopAuthenticator
 matchmycolor.ColibriAlpha
 matchmycolor.ColibriBeta
 MathiasSvensson.MultiCommander
+MathWorks.MATLABRuntime
 mattenarle10.markamd
 Mattermost.MattermostDesktop
 MattJColes.lgtmaybe
 maurizuki.O2
 max-sixty.worktrunk
-MaxValueSoftware.PokerTracker4
 MayDay.SnowApp
 mayocream.koharu
 MDZip.Studio
@@ -1038,7 +1025,6 @@ MediaTriple.cdnctl
 MeetWave.MeetWave
 megamega39.karikari
 memstechtips.Winhance
-memtime.memtime
 Mercurial.Mercurial
 meshmakers.octo-cli
 MetaCubeX.MetaCubeXD
@@ -1112,7 +1098,6 @@ MONTINA-Ops.ScreenLightingControl
 MoonshotAI.Kimi
 MoonshotAI.KimiCodeCLI
 MoonshotAI.KimiCodeDesktop
-Morpheusly.SecureConnections
 mortenn.BrowserPicker
 mostlygeek.llama-swap
 Mouseww.Prometheus
@@ -1198,7 +1183,6 @@ Mozilla.Nimbus.FML
 mtkennerly.madamiru
 MuhammadFareezIqmal.IIUMSchedule
 mulaRahul.Keyviz
-MullvadVPN.MullvadVPN.beta
 Multica.MulticaCLI
 Multica.MulticaDesktop
 Mun1to.winshotx
@@ -1237,6 +1221,7 @@ NeuralNomadsAI.CodeNomad
 newdee.keepane
 NewGenerationAcademy.NGADesktop
 NewRelic.InfrastructureAgent
+Nexmoe.VidBee
 Nextcloud.NextcloudDesktop
 Neyino.CLI
 NFON.Cloudya
@@ -1267,7 +1252,6 @@ NorseHorse.RelayPony
 NotedeckDev.NoteDeck
 Notion.Notion
 Notion.ntn
-Notro.SkEditor
 ntwind.UploadRemote
 Nuclr.Commander
 nukeop.nuclear
@@ -1305,6 +1289,7 @@ OpenCLICollective.codereview-cli
 OpenCPN.OpenCPN
 OpenExtract.OpenExtract
 OpenGeos.GeoLibre
+openJiuwen.WorkSwarm
 OpenJS.Electron.43
 OpenJS.Electron.44
 OpenJS.NodeJS.LTS
@@ -1329,7 +1314,6 @@ OrgMentem.zotio
 Oscillicious.RocketStreamingAudioServer
 Outcasts.Fuseforks
 Outcasts.Lorekeel
-Overmind.OvermindCLI
 owayo.astro-sight
 owayo.depup
 owayo.git-sc
@@ -1354,6 +1338,7 @@ PDFKiln.PDFKiln
 Perplexity.Comet
 Phrase.PhraseCLI
 PHUICMT.Hakari
+PINE64.BLISP
 Pinvou.PinvouAgent
 PixtaleLab.PixtaleSync
 PlanetScale.CLI
@@ -1364,6 +1349,7 @@ PLFJY.ContextMenuMgrPlus
 pnpm.pnpm
 poco-ai.Agentero
 PokerTH.PokerTH
+Popokey.HL7Soup
 PostgreSQL.PostgreSQL.15
 PostgreSQL.PostgreSQL.16
 Postman.Postman
@@ -1376,7 +1362,6 @@ PrimeBuild.TweakHub
 PrintNode.PrintNode
 PrismLauncher.PrismLauncher
 PrismShadow.PenguinHarness
-PrivateInternetAccess.PrivateInternetAccess
 ProducerDK.PluginRack
 Prog.ProgDVB.Free
 PROJECTTEAMFORYOU.WindowLayout
@@ -1388,7 +1373,6 @@ Proton.ProtonMeet
 Proton.ProtonPass
 Proton.ProtonPass.CLI
 ProWare.QuickTrialBalancePro
-Psyche.Kelivo
 ptrinh.VietTelex
 PTRTECH.NetSonar
 PTV.Vistro.2026
@@ -1397,7 +1381,6 @@ Pulkitxm.Quinjet
 Pulumi.Pulumi
 PwrDrvr.PwrAgent
 Python.PythonEmbeddablePackage.3.14
-pzielinski.purerequest
 qcksys.qlipq
 qfw66.XiugouTV
 qier222.YesPlayMusic
@@ -1406,10 +1389,10 @@ QL-Win.QuickLook
 QNAP.ExternalRAIDManager
 QNAP.QuDedupExtractTool
 QPDF.QPDF
+QTextPad.QTextPad
 Quadrillion.Qualia
 QuBI.QBrowse
 QuickzDev.iScribby
-quietseek.MarkGo
 QuitePicky.Considered
 Quobyte.Client
 Raicuparta.RaiPal
@@ -1451,19 +1434,17 @@ rizukirr.apic
 rizukirr.apic-gui
 rizukirr.Muslimtify
 RocketChat.RocketChat
-RODE.RODECasterApp
 Romanitho.Winget-AutoUpdate
 RomTenma.Siki
 Rorkai.ASC
 RoxyBrowser.RoxyBrowser
 rstream.rstream
-rtk-ai.rtk
 Ruben2776.PicView
 Ruihu.HiFox
 rulssss.CloudCostTree
 runxhq.runx
-Rustlang.rust-analyzer
 rustty.Rustty
+rvben.rumdl
 ryanbekhen.nanoproxy
 RyanYuuki.AnymeX
 Ryko.GodotHub
@@ -1496,6 +1477,7 @@ Seelen.SeelenUI
 Seewo.EasiNote5C
 SejinChun.Imagine
 Selur.Hybrid
+Sentry.sentry-cli
 Servo.Servo.Nightly
 SerZhyAle.FastMediaSorter
 SerZhyAle.FastMediaSorter.Server
@@ -1516,11 +1498,13 @@ SillanumSoftware.VisualAnalyser
 simonmichael.hledger
 Simpleprax.SimplepraxDesktop
 SimplyCA.Typeless
+since2006.ShellRS
 sinelaw.fresh-editor
 SiriusMS.SIRIUS
 SJMC.SJMCL
 skyhook-io.Radar
 Slidict.Wip
+Slohmaier.StarTooth
 Smallstep.step
 Smallstep.step-agent
 Smallstep.step-desktop
@@ -1530,7 +1514,7 @@ SmokeTurner.Vouch
 snapADDY.VisitReport
 Snapmaker.OrcaSlicer
 Snesnopic.Chisel
-SnoopWpf.Snoop
+SnipeGroupLimited.Snipe
 SnosMe.AwakenedPoETrade
 Snowflake.CortexCode
 Snyk.Snyk
@@ -1541,11 +1525,11 @@ SoftPerfect.ConnectionEmulator
 SoftPerfect.SwitchPortMapper
 SoftPerfect.WiFiGuard
 Softros.LogonExpert.Server
-Softros.SoftrosLANMessenger
-SoftwareOK.DirPrintOK
+SoftwareOK.DesktopOK
 SoftwareOK.Q-Dir
 SolarWinds.SolarWindsTFTPServer
 solpbc.Solstone
+SonicWall.CloudSecureEdge
 sorokin-vladimir.tele
 SosomLab.NexaBeep
 SosomLab.NexaBeep.Portable
@@ -1557,8 +1541,6 @@ SparkLabs.openvpn-configuration-generator
 SparkLabs.Viscosity
 Spellbook.Associate
 spizganed.QuickBuds
-Splashtop.SplashtopStreamer
-Splashtop.SplashtopStreamer.Deployment
 SplitmediaLabs.VCam
 Splunk.ACS
 Spotify.Spotify
@@ -1620,12 +1602,10 @@ Tailscale.Tailscale
 TandemHealth.Tandem
 TAPATCH.Autrix
 TAPATCH.ForeverCrypt
-Tarma.InstallMate.11
 TashfeenAhmed.FreeLLMAPI
 Task.Task
 Taskcade.Taskade
 TASKING.winIDEA
-TauriTavern.TauriTavern
 Tavric.Harbor
 TeamViewer.TeamViewer
 TeamViewer.TeamViewer.Host
@@ -1637,7 +1617,6 @@ tejas20.TokenFuel
 Telegram.TelegramDesktop
 Telerik.Fiddler.Everywhere
 Tencent.Foxmail
-Tencent.ima-copilot
 Tencent.QQ.NT
 Tencent.QQDevTools
 Tencent.TencentMeeting
@@ -1653,15 +1632,16 @@ TescoSW.CryptoNativeAppNG
 tessl.tessl
 Testsmith.APISpector
 the-code-fixer-23.go-toolkit
+the-sz.FlashBuilder
 TheBrain.TheBrain
 TheBrowserCompany.Arc
-ThembaTman0.ApexDownloadManager
 TheQtCompanyLtd.QtCreator
 TheQucsTeam.Qucs-S
 Thewh1teagle.vibe
 Thinkery.LeanCTX
 ThinkInAIXYZ.DeepChat
 Thorlabs.XA
+Throneproj.Throne
 Thurbeen.thurbox
 tianma-if.EdgeEver
 TideDesk.TideDesk
@@ -1669,7 +1649,6 @@ Tidepool.TidepoolUploader
 timeBuzzer.timeBuzzer
 timeware.BiostarAgent
 TIMi.TIMi
-Timus.TimusConnect
 Tina4Stack.Tina4
 TipTeknologiiPraksisAS.TapMap
 tisun2.OofManager
@@ -1684,8 +1663,6 @@ Tonec.InternetDownloadManager
 TonyAntony.DashBeam
 TopoGrafix.ExpertGPS
 TortoiseHg.TortoiseHg
-TossPlace.TossKiosk
-TossPlace.TossPOS
 TourBox.TourBoxConsole
 Tracer-Cloud.OpenSRE
 TragicCode.BuslyCLI
@@ -1735,13 +1712,11 @@ VibeBrains.VibeIDE
 Vibetuned.Battuta
 Vicinae.Vicinae
 Vicoa.Vicoa
-Victor-Quqi.Axiopera
 VictorIX.BlenderLauncher
 VideoLAN.VLC.Nightly
 vim.vim
 vinhnx.VTCode
 Virte.Virte
-VirtualDesktop.Streamer
 VirtualGL.TurboVNC
 VirtualHere.USBServer
 VisiGrid.VisiGrid
@@ -1753,11 +1728,9 @@ Vitals.Vitals
 Vivaldi.Vivaldi
 Vivaldi.Vivaldi.Snapshot
 vivo.OfficeKit
-VK.VKWorkspace
 vkbo.novelWriter
 VladyslavFedoniuk.BackupKit
 VladyslavFedoniuk.FTPie
-Voiden.Voiden-Beta
 VoidNullable.lific
 Voltius.Voltius
 Voltura.Air
@@ -1783,11 +1756,11 @@ Watfaq.ClashRS
 WaveApp.Reelloft
 WebCodr.jwtd
 webKing021.Paperlight
+Webyog.SQLyogCommunity
 Weita.AitNative
 WendyLabs.Wendy
 wesmar.WSA-Next
 WestWind.MarkdownMonster
-wez.wezterm.nightly
 WhatPulse.WhatPulse
 WhiteTowerAI.OhMyGame
 WhoIsMars.LinerFM
@@ -1799,9 +1772,6 @@ Wiremux.Wiremux
 WiresharkFoundation.Stratoshark
 WisprFlow.WisprFlow
 wm94i.WorkReview
-WonderIdea.FlipPDFPlus
-WonderIdea.FlipPDFPlus.Corporate
-WonderIdea.FlipPDFPlus.Pro
 Wondershare.MobileTrans
 Wondershare.PDFelement.13
 Wondershare.PDFelement.CN
@@ -1846,7 +1816,6 @@ yhirose.culebra
 YichengWang.Runner
 YouXiao.YXFile
 Youzini-afk.Varin
-YuanDevLLC.OneXray
 yukimemi.shun
 YuniqueUnic.Callai
 yyqh01.reaper_yyqh
@@ -1856,6 +1825,7 @@ ZedIndustries.Delta
 ZedIndustries.Zed
 ZedIndustries.Zed.Preview
 ZelloInc.Zello
+Zen-Team.Zen-Browser
 Zen-Team.Zen-Browser.Twilight
 zengjiangy.ZZZBrowser
 zenineasa.Konjugate
@@ -1871,7 +1841,6 @@ Zoho.Meeting
 Zoho.Notebook
 Zoho.Ulaa
 Zoom.Zoom.VDI
-Zoom.ZoomRooms
 Zoom.ZoomVDIUniversalPlugin
 zsuroy.ctty
 zTools.zTools
