@@ -1,4 +1,4 @@
-name: Update Excluded Apps List
+name: Update & Deploy WAU Pages
 
 on:
   schedule:
@@ -8,34 +8,124 @@ on:
     - cron: '43 9 * * *'
     - cron: '31 14 * * *'
     - cron: '19 19 * * *'
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  update-list:
+  build:
     runs-on: ubuntu-slim
 
     steps:
+      - name: Record job start time
+        id: timer
+        run: echo "start_epoch=$(date +%s.%3N)" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Run Update-ExcludedApps script
+      - name: Restore previous state cache
+        uses: actions/cache@v6
+        with:
+          path: _prev_state
+          key: wau-pages-state-${{ github.run_id }}
+          restore-keys: |
+            wau-pages-state-
+
+      - name: Fetch live Pages baseline state
+        shell: pwsh
+        run: |
+          $stateDir = "_prev_state"
+          $null = New-Item -Path $stateDir -ItemType Directory -Force
+          $baseUrl = "https://itiggy.github.io/winget-autoupdate-config/list"
+
+          $listTmp = Join-Path -Path $stateDir -ChildPath "excluded_apps.txt.tmp"
+          $listTarget = Join-Path -Path $stateDir -ChildPath "excluded_apps.txt"
+          try {
+              Invoke-WebRequest -Uri "$baseUrl/excluded_apps.txt" -OutFile $listTmp -TimeoutSec 15 -ErrorAction Stop
+              if ((Get-Item $listTmp).Length -gt 0) {
+                  Move-Item -Path $listTmp -Destination $listTarget -Force
+                  Write-Host "Fetched live excluded_apps.txt baseline."
+              }
+          } catch {
+              Write-Warning "Could not fetch live excluded_apps.txt (using cache if available): $($_.Exception.Message)"
+              Remove-Item -Path $listTmp -Force -ErrorAction SilentlyContinue
+          }
+
+          $histTmp = Join-Path -Path $stateDir -ChildPath "history.json.tmp"
+          $histTarget = Join-Path -Path $stateDir -ChildPath "history.json"
+          try {
+              Invoke-WebRequest -Uri "$baseUrl/history.json" -OutFile $histTmp -TimeoutSec 15 -ErrorAction Stop
+              $raw = [System.IO.File]::ReadAllText($histTmp).Trim()
+              if ($raw.StartsWith("[") -or $raw.StartsWith("{")) {
+                  $null = $raw | ConvertFrom-Json -ErrorAction Stop
+                  Move-Item -Path $histTmp -Destination $histTarget -Force
+                  Write-Host "Fetched live history.json baseline."
+              } else {
+                  Remove-Item -Path $histTmp -Force -ErrorAction SilentlyContinue
+              }
+          } catch {
+              Write-Warning "Could not fetch live history.json (using cache if available): $($_.Exception.Message)"
+              Remove-Item -Path $histTmp -Force -ErrorAction SilentlyContinue
+          }
+
+      - name: Build Pages site and exclusion list
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ./scripts/Update-ExcludedApps.ps1 -DaysThreshold 5 -Verbose
+          ./scripts/Update-ExcludedApps.ps1 `
+            -DaysThreshold 5 `
+            -SiteOutputDir "./_site" `
+            -PreviousListPath "./_prev_state/excluded_apps.txt" `
+            -PreviousHistoryPath "./_prev_state/history.json" `
+            -TriggerSource "${{ github.event_name }}" `
+            -JobStartEpoch ${{ steps.timer.outputs.start_epoch }} `
+            -Verbose
 
-      - name: Commit and push updated excluded_apps.txt
+      - name: Update cached state snapshot
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f list/excluded_apps.txt config/default_excluded_apps.txt mods/ index.html
-          if git diff --staged --quiet; then
-            echo "No changes in excluded_apps.txt"
-          else
-            git commit -m "auto: update excluded_apps.txt [skip ci]"
+          mkdir -p _prev_state
+          cp _site/list/excluded_apps.txt _prev_state/excluded_apps.txt
+          cp _site/list/history.json _prev_state/history.json
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      - name: Keep scheduled workflow active (45-day threshold)
+        if: github.event_name == 'schedule'
+        run: |
+          last_commit_epoch=$(git log -1 --format=%ct)
+          now_epoch=$(date +%s)
+          age_seconds=$((now_epoch - last_commit_epoch))
+          threshold_seconds=$((45 * 86400))
+          echo "Days since last commit on main: $((age_seconds / 86400))"
+          if [ "$age_seconds" -ge "$threshold_seconds" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "chore: keepalive scheduled workflow [skip ci]"
             git push
           fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-slim
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

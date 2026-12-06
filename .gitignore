@@ -16,9 +16,10 @@ desktop.ini
 AGENTS.md
 tools/
 
-# Workspace specific temp files
+# Workspace specific temp & generated build files
 scratch/
-config/default_excluded_apps.txt
+_site/
+_prev_state/
 list/
 mods/index.html
 mods/_*
