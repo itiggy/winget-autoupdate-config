@@ -13,7 +13,7 @@ desktop.ini
 *.log
 
 # Project context & internal tools (ignored from Git tracking)
-GEMINI.md
+AGENTS.md
 tools/
 
 # Workspace specific temp files
