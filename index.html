@@ -680,10 +680,19 @@
                 local: 'Local'
             };
 
-            const timeFormatter = new Intl.DateTimeFormat(undefined, {
+            const localTimeFormatter = new Intl.DateTimeFormat(undefined, {
                 dateStyle: 'medium',
                 timeStyle: 'short'
             });
+
+            function formatUtcTimestamp(date) {
+                const pad = (n) => String(n).padStart(2, '0');
+                return date.getUTCFullYear() + '-' +
+                    pad(date.getUTCMonth() + 1) + '-' +
+                    pad(date.getUTCDate()) + ' ' +
+                    pad(date.getUTCHours()) + ':' +
+                    pad(date.getUTCMinutes()) + ' UTC';
+            }
 
             function createBadge(className, text, title) {
                 const span = document.createElement('span');
@@ -777,11 +786,11 @@
                     const timeEl = document.createElement('span');
                     timeEl.className = 'history-time';
                     const parsedDate = run.timestamp ? new Date(run.timestamp) : null;
-                    timeEl.textContent = (parsedDate && !Number.isNaN(parsedDate.getTime()))
-                        ? timeFormatter.format(parsedDate)
-                        : (run.timestamp || 'Unknown time');
-                    if (run.timestamp) {
-                        timeEl.title = 'UTC: ' + run.timestamp;
+                    if (parsedDate && !Number.isNaN(parsedDate.getTime())) {
+                        timeEl.textContent = formatUtcTimestamp(parsedDate);
+                        timeEl.title = 'Local: ' + localTimeFormatter.format(parsedDate);
+                    } else {
+                        timeEl.textContent = run.timestamp || 'Unknown time';
                     }
                     left.appendChild(timeEl);
 
@@ -810,7 +819,7 @@
                         right.appendChild(createBadge('badge-neutral', 'No changes'));
                     }
                     if (typeof run.totalRules === 'number') {
-                        right.appendChild(createBadge('badge-total', run.totalRules.toLocaleString() + ' rules'));
+                        right.appendChild(createBadge('badge-total', run.totalRules.toLocaleString('en-US') + ' rules'));
                     }
 
                     summary.appendChild(left);
