@@ -261,6 +261,277 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        .history-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .history-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .history-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .pill-count {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            color: var(--accent-blue);
+        }
+
+        .raw-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .raw-link:hover {
+            color: var(--accent-blue);
+        }
+
+        .history-search-wrap {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .history-search {
+            width: 100%;
+            background: var(--code-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 0.65rem 2.5rem 0.65rem 0.9rem;
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .history-search:focus {
+            border-color: rgba(56, 189, 248, 0.5);
+        }
+
+        .history-search::placeholder {
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .history-clear {
+            position: absolute;
+            right: 0.65rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        .history-clear:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+
+        .history-item[open] {
+            border-color: rgba(56, 189, 248, 0.35);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .history-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 0.8rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+        }
+
+        .history-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .history-left {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .history-chevron {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+
+        .history-item[open] .history-chevron {
+            transform: rotate(90deg);
+            color: var(--accent-blue);
+        }
+
+        .history-time {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .history-right {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+        }
+
+        .badge-trigger,
+        .badge-duration,
+        .badge-added,
+        .badge-removed,
+        .badge-neutral,
+        .badge-total {
+            padding: 0.16rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.74rem;
+        }
+
+        .badge-trigger {
+            background: rgba(129, 140, 248, 0.14);
+            color: var(--accent-purple);
+            border: 1px solid rgba(129, 140, 248, 0.28);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .badge-duration {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .badge-added {
+            background: rgba(52, 211, 153, 0.14);
+            color: var(--success-color);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .badge-removed {
+            background: rgba(248, 113, 113, 0.14);
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+
+        .badge-neutral {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+        }
+
+        .badge-total {
+            color: var(--text-muted);
+        }
+
+        .history-body {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0.85rem 1rem 1rem 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.85rem;
+        }
+
+        .history-group-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.45rem;
+        }
+
+        .history-group-title.added {
+            color: var(--success-color);
+        }
+
+        .history-group-title.removed {
+            color: #f87171;
+        }
+
+        .pkg-list {
+            list-style: none;
+            max-height: 220px;
+            overflow-y: auto;
+            background: var(--code-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 0.5rem 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-main);
+            line-height: 1.55;
+        }
+
+        .history-empty {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            padding: 0.5rem 0;
+        }
+
+        .history-toggle-wrap {
+            margin-top: 0.9rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            padding: 0.5rem 1.1rem;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.35);
+        }
     </style>
 </head>
 <body>
@@ -279,7 +550,7 @@
                     <div class="stat-label">Excluded Package Rules</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-value" id="stat-mods">27</div>
+                    <div class="stat-value" id="stat-mods">21</div>
                     <div class="stat-label">Active Custom Mods</div>
                 </div>
                 <div class="stat-box">
@@ -326,6 +597,35 @@
             </div>
         </div>
 
+        <div class="glass-card">
+            <div class="history-header">
+                <div class="history-title-group">
+                    <h3 class="history-title">Sync &amp; Change History (Last 30 Days)</h3>
+                    <span class="pill-count" id="history-count">Loading...</span>
+                </div>
+                <a href="list/history.json" class="raw-link">history.json &#8599;</a>
+            </div>
+
+            <div class="history-search-wrap">
+                <input
+                    type="text"
+                    id="history-search"
+                    class="history-search"
+                    placeholder="Filter by package ID (e.g. OpenSSH)..."
+                    aria-label="Filter change history by package ID"
+                >
+                <button type="button" id="history-clear" class="history-clear">Clear</button>
+            </div>
+
+            <div class="history-list" id="history-list">
+                <div class="history-empty">Loading recent workflow runs...</div>
+            </div>
+
+            <div class="history-toggle-wrap" id="history-toggle-wrap" style="display: none;">
+                <button type="button" class="btn-secondary" id="history-toggle"></button>
+            </div>
+        </div>
+
         <div class="footer">
             Managed via <a href="https://github.com/itiggy/winget-autoupdate-config" target="_blank">itiggy/winget-autoupdate-config</a> • Last sync: <span id="last-sync">2026-12-06 18:13 UTC</span>
         </div>
@@ -360,6 +660,234 @@
                 setTimeout(() => toast.classList.remove('show'), 2500);
             });
         }
+
+        (function initHistoryViewer() {
+            const listEl = document.getElementById('history-list');
+            const countEl = document.getElementById('history-count');
+            const searchEl = document.getElementById('history-search');
+            const clearEl = document.getElementById('history-clear');
+            const toggleWrapEl = document.getElementById('history-toggle-wrap');
+            const toggleBtnEl = document.getElementById('history-toggle');
+
+            const DEFAULT_VISIBLE = 10;
+            let allRuns = [];
+            let showAll = false;
+
+            const triggerLabels = {
+                schedule: 'Cron',
+                push: 'Push',
+                workflow_dispatch: 'Manual',
+                local: 'Local'
+            };
+
+            const timeFormatter = new Intl.DateTimeFormat(undefined, {
+                dateStyle: 'medium',
+                timeStyle: 'short'
+            });
+
+            function createBadge(className, text, title) {
+                const span = document.createElement('span');
+                span.className = className;
+                span.textContent = text;
+                if (title) {
+                    span.title = title;
+                }
+                return span;
+            }
+
+            function createPackageGroup(titleText, kindClass, packages) {
+                const group = document.createElement('div');
+                const heading = document.createElement('div');
+                heading.className = 'history-group-title ' + kindClass;
+                heading.textContent = titleText;
+                group.appendChild(heading);
+
+                const ul = document.createElement('ul');
+                ul.className = 'pkg-list';
+                packages.forEach((pkg) => {
+                    const li = document.createElement('li');
+                    li.textContent = pkg;
+                    ul.appendChild(li);
+                });
+                group.appendChild(ul);
+                return group;
+            }
+
+            function renderRuns() {
+                const query = searchEl.value.trim().toLowerCase();
+                clearEl.style.display = query ? 'block' : 'none';
+
+                const matchedRuns = [];
+                allRuns.forEach((run) => {
+                    const added = Array.isArray(run.added) ? run.added : [];
+                    const removed = Array.isArray(run.removed) ? run.removed : [];
+
+                    if (!query) {
+                        matchedRuns.push({ run: run, added: added, removed: removed });
+                    } else {
+                        const filteredAdded = added.filter((id) => id.toLowerCase().includes(query));
+                        const filteredRemoved = removed.filter((id) => id.toLowerCase().includes(query));
+                        if (filteredAdded.length > 0 || filteredRemoved.length > 0) {
+                            matchedRuns.push({ run: run, added: filteredAdded, removed: filteredRemoved });
+                        }
+                    }
+                });
+
+                if (query) {
+                    countEl.textContent = matchedRuns.length + ' / ' + allRuns.length + ' runs';
+                } else {
+                    countEl.textContent = allRuns.length + (allRuns.length === 1 ? ' run' : ' runs');
+                }
+
+                listEl.textContent = '';
+
+                if (matchedRuns.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'history-empty';
+                    empty.textContent = query
+                        ? 'No package changes matching "' + searchEl.value.trim() + '" in the last 30 days.'
+                        : 'No sync history recorded yet.';
+                    listEl.appendChild(empty);
+                    toggleWrapEl.style.display = 'none';
+                    return;
+                }
+
+                const limit = (query || showAll) ? matchedRuns.length : Math.min(DEFAULT_VISIBLE, matchedRuns.length);
+
+                for (let i = 0; i < limit; i++) {
+                    const item = matchedRuns[i];
+                    const run = item.run;
+                    const details = document.createElement('details');
+                    details.className = 'history-item';
+                    if (query) {
+                        details.open = true;
+                    }
+
+                    const summary = document.createElement('summary');
+                    summary.className = 'history-summary';
+
+                    const left = document.createElement('div');
+                    left.className = 'history-left';
+
+                    const chevron = document.createElement('span');
+                    chevron.className = 'history-chevron';
+                    chevron.textContent = '▶';
+                    left.appendChild(chevron);
+
+                    const timeEl = document.createElement('span');
+                    timeEl.className = 'history-time';
+                    const parsedDate = run.timestamp ? new Date(run.timestamp) : null;
+                    timeEl.textContent = (parsedDate && !Number.isNaN(parsedDate.getTime()))
+                        ? timeFormatter.format(parsedDate)
+                        : (run.timestamp || 'Unknown time');
+                    if (run.timestamp) {
+                        timeEl.title = 'UTC: ' + run.timestamp;
+                    }
+                    left.appendChild(timeEl);
+
+                    const triggerKey = String(run.trigger || 'local');
+                    const triggerLabel = triggerLabels[triggerKey] || triggerKey;
+                    left.appendChild(createBadge('badge-trigger', triggerLabel));
+
+                    const scriptSec = typeof run.scriptDurationSec === 'number' ? run.scriptDurationSec.toFixed(1) : '?';
+                    const jobSec = typeof run.jobDurationSec === 'number' ? run.jobDurationSec.toFixed(1) : scriptSec;
+                    left.appendChild(createBadge(
+                        'badge-duration',
+                        scriptSec + 's',
+                        'Script: ' + scriptSec + 's | Build job: ' + jobSec + 's'
+                    ));
+
+                    const right = document.createElement('div');
+                    right.className = 'history-right';
+
+                    if (item.added.length > 0) {
+                        right.appendChild(createBadge('badge-added', '+' + item.added.length));
+                    }
+                    if (item.removed.length > 0) {
+                        right.appendChild(createBadge('badge-removed', '-' + item.removed.length));
+                    }
+                    if (item.added.length === 0 && item.removed.length === 0) {
+                        right.appendChild(createBadge('badge-neutral', 'No changes'));
+                    }
+                    if (typeof run.totalRules === 'number') {
+                        right.appendChild(createBadge('badge-total', run.totalRules.toLocaleString() + ' rules'));
+                    }
+
+                    summary.appendChild(left);
+                    summary.appendChild(right);
+                    details.appendChild(summary);
+
+                    const body = document.createElement('div');
+                    body.className = 'history-body';
+
+                    if (item.added.length === 0 && item.removed.length === 0) {
+                        const noDelta = document.createElement('div');
+                        noDelta.className = 'history-empty';
+                        noDelta.textContent = 'No package changes in this run.';
+                        body.appendChild(noDelta);
+                    } else {
+                        if (item.added.length > 0) {
+                            body.appendChild(createPackageGroup(
+                                'Newly Excluded (+' + item.added.length + ')',
+                                'added',
+                                item.added
+                            ));
+                        }
+                        if (item.removed.length > 0) {
+                            body.appendChild(createPackageGroup(
+                                'Released (>5 Days Old) (-' + item.removed.length + ')',
+                                'removed',
+                                item.removed
+                            ));
+                        }
+                    }
+
+                    details.appendChild(body);
+                    listEl.appendChild(details);
+                }
+
+                if (!query && matchedRuns.length > DEFAULT_VISIBLE) {
+                    toggleWrapEl.style.display = 'flex';
+                    toggleBtnEl.textContent = showAll
+                        ? 'Show less'
+                        : 'Show all (' + matchedRuns.length + ' runs)';
+                } else {
+                    toggleWrapEl.style.display = 'none';
+                }
+            }
+
+            searchEl.addEventListener('input', renderRuns);
+            clearEl.addEventListener('click', () => {
+                searchEl.value = '';
+                renderRuns();
+                searchEl.focus();
+            });
+            toggleBtnEl.addEventListener('click', () => {
+                showAll = !showAll;
+                renderRuns();
+            });
+
+            fetch('list/history.json', { cache: 'no-store' })
+                .then((res) => {
+                    if (!res.ok) {
+                        throw new Error('HTTP ' + res.status);
+                    }
+                    return res.json();
+                })
+                .then((data) => {
+                    allRuns = Array.isArray(data) ? data : (data ? [data] : []);
+                    renderRuns();
+                })
+                .catch(() => {
+                    countEl.textContent = 'Unavailable';
+                    listEl.textContent = '';
+                    const fallback = document.createElement('div');
+                    fallback.className = 'history-empty';
+                    fallback.textContent = 'Change history is not available yet (published after the first GitHub Actions Pages deployment).';
+                    listEl.appendChild(fallback);
+                    toggleWrapEl.style.display = 'none';
+                });
+        })();
     </script>
 </body>
 </html>
