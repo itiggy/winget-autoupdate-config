@@ -1,15 +1,15 @@
 # Winget-AutoUpdate Config (5-Day Release Maturity Filter & Custom Mods)
 
-Centralized management repository for [Winget-AutoUpdate (WAU)](https://github.com/Romanitho/Winget-AutoUpdate). This repository dynamically generates an `excluded_apps.txt` file containing package IDs of software updated within the last **5 days** (release maturity), hosts custom post-install/pre-install **Mods**, and provides a web Site Index hub with standardized installation scripts.
+Centralized management repository for [Winget-AutoUpdate (WAU)](https://github.com/Romanitho/Winget-AutoUpdate). This repository dynamically generates an `excluded_apps.txt` file containing package IDs of software updated within the last **5 days** (release maturity), hosts custom pre/during/post-install **Mods**, and publishes a web Site Index hub with standardized installation scripts and a 30-day change history via GitHub Actions & GitHub Pages.
 
 > 🌐 **Web Site Index Hub:** [https://itiggy.github.io/winget-autoupdate-config/](https://itiggy.github.io/winget-autoupdate-config/)  
-> Visit the Site Index to download both installer files (`install.cmd` + `install.ps1`) with **1-click**, copy terminal installation snippets, or view live rule statistics.
+> Visit the Site Index to download both installer files (`install.cmd` + `install.ps1`) with **1-click**, copy terminal installation snippets, or inspect live rule statistics and the **30-day Sync & Change History**.
 
 ---
 
 ## 🚀 How It Works
 
-The generated `excluded_apps.txt` is compiled automatically **every 288 minutes (~5 hours)** (00:07, 04:55, 09:43, 14:31, 19:19 UTC) using a 3-layer approach:
+The site is built and deployed directly to **GitHub Pages via GitHub Actions** (`actions/deploy-pages`) on every push to `main`, every **288 minutes (~5 hours)** (`00:07`, `04:55`, `09:43`, `14:31`, `19:19 UTC`), and on manual `workflow_dispatch` — keeping the `main` branch completely free of automated bot commits (with an automatic 45-day keepalive guard so GitHub never disables the cron schedule).
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -24,25 +24,31 @@ The generated `excluded_apps.txt` is compiled automatically **every 288 minutes 
 └─────────────────────────────────────────────────────────────┘
                               │
                               ▼
-                   list/excluded_apps.txt
+     GitHub Pages Artifact (_site/) → actions/deploy-pages
+   ├── list/excluded_apps.txt
+   ├── list/history.json (rolling 30-day diffs & runtimes)
+   ├── mods/index.html & synced WAU templates
+   └── index.html (live stats + 30-day Change History UI)
 ```
 
-1. **Layer 1 (Default Exclusions)**: Downloads official default exclusions from WAU repository (e.g. browsers, Office, Teams). If unreachable, uses local cache in [`config/default_excluded_apps.txt`](file:///home/larsickler/projects/winget-autoupdate-config/config/default_excluded_apps.txt).
-2. **Layer 2 (User Exclusions)**: Custom blocked apps defined in [`config/user_excluded_apps.txt`](file:///home/larsickler/projects/winget-autoupdate-config/config/user_excluded_apps.txt).
+1. **Layer 1 (Default Exclusions)**: Downloads official default exclusions from WAU repository (e.g. browsers, Office, Teams). If unreachable, uses the local fallback in [`config/default_excluded_apps.txt`](config/default_excluded_apps.txt).
+2. **Layer 2 (User Exclusions)**: Custom blocked apps defined in [`config/user_excluded_apps.txt`](config/user_excluded_apps.txt).
 3. **Layer 3 (5-Day Rule)**: Queries GitHub API for commits to `microsoft/winget-pkgs` within the last 5 days and extracts package IDs.
+4. **Diffs & Change History**: Each workflow run compares against the previously deployed `excluded_apps.txt`, appends added/removed packages and exact runtimes to `list/history.json` (30-day rolling window), and publishes a GitHub Actions Job Summary alongside the interactive history viewer on `index.html`.
 
 ---
 
 ## 📁 Repository Structure
 
-- [`index.html`](file:///home/larsickler/projects/winget-autoupdate-config/index.html): Web Site Index dashboard served via GitHub Pages.
-- [`list/excluded_apps.txt`](file:///home/larsickler/projects/winget-autoupdate-config/list/excluded_apps.txt): Compiled exclusion file fetched by WAU (`LISTPATH`).
-- [`mods/`](file:///home/larsickler/projects/winget-autoupdate-config/mods): Custom PowerShell scripts for pre/post-installation tasks (`MODSPATH`).
-- [`config/user_excluded_apps.txt`](file:///home/larsickler/projects/winget-autoupdate-config/config/user_excluded_apps.txt): File for your permanent custom app exclusions.
-- [`config/default_excluded_apps.txt`](file:///home/larsickler/projects/winget-autoupdate-config/config/default_excluded_apps.txt): Cached fallback copy of WAU default exclusions.
-- [`install/install.cmd`](file:///home/larsickler/projects/winget-autoupdate-config/install/install.cmd) & [`install/install.ps1`](file:///home/larsickler/projects/winget-autoupdate-config/install/install.ps1): One-click installer scripts configured with remote GitHub Pages URLs.
-- [`scripts/Update-ExcludedApps.ps1`](file:///home/larsickler/projects/winget-autoupdate-config/scripts/Update-ExcludedApps.ps1): PowerShell 5.1 script generating the exclusion list and updating site stats.
-- [`.github/workflows/update-excluded-apps.yml`](file:///home/larsickler/projects/winget-autoupdate-config/.github/workflows/update-excluded-apps.yml): GitHub Action workflow (runs every 288 minutes off-peak).
+- [`index.html`](index.html): Web Site Index dashboard & 30-day Sync & Change History viewer served via GitHub Pages.
+- [`mods/`](mods): Custom PowerShell scripts and Winget parameter mods (`*-custom.txt`, `*-override.txt`, `*-arguments.txt`) served via `MODSPATH`.
+- [`config/user_excluded_apps.txt`](config/user_excluded_apps.txt): File for your permanent custom app exclusions.
+- [`config/default_excluded_apps.txt`](config/default_excluded_apps.txt): Tracked fallback copy of WAU default exclusions.
+- [`install/install.cmd`](install/install.cmd) & [`install/install.ps1`](install/install.ps1): One-click installer scripts configured with remote GitHub Pages URLs.
+- [`scripts/Update-ExcludedApps.ps1`](scripts/Update-ExcludedApps.ps1): PowerShell 5.1 script generating the exclusion list, diffs, 30-day history, and Pages staging directory (`-SiteOutputDir`).
+- [`.github/workflows/update-excluded-apps.yml`](.github/workflows/update-excluded-apps.yml): GitHub Actions workflow building and deploying GitHub Pages (`actions/deploy-pages`).
+
+> **GitHub Pages Setup Note:** Under **Settings → Pages → Build and deployment → Source**, ensure **GitHub Actions** is selected.
 
 ---
 
@@ -77,5 +83,5 @@ Run this command in Windows PowerShell:
 
 ### Run Generator Locally
 ```powershell
-pwsh ./scripts/Update-ExcludedApps.ps1 -DaysThreshold 5 -Verbose
+pwsh ./scripts/Update-ExcludedApps.ps1 -DaysThreshold 5 -SiteOutputDir ./_site -Verbose
 ```
