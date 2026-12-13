@@ -53,6 +53,10 @@
 .PARAMETER SummaryOutputPath
     Optional path for writing a Markdown summary (defaults to $env:GITHUB_STEP_SUMMARY).
 
+.PARAMETER SyncFallbacksToRepo
+    When specified with -SiteOutputDir, mirrors downloaded Romanitho upstream fallback files
+    (config/default_excluded_apps.txt, mods/_*, mods/README.md) back into the repository working tree.
+
 .EXAMPLE
     .\Update-ExcludedApps.ps1 -DaysThreshold 5
 #>
@@ -83,7 +87,9 @@ param (
 
     [double]$JobStartEpoch = 0,
 
-    [string]$SummaryOutputPath = $env:GITHUB_STEP_SUMMARY
+    [string]$SummaryOutputPath = $env:GITHUB_STEP_SUMMARY,
+
+    [switch]$SyncFallbacksToRepo
 )
 
 $ErrorActionPreference = 'Stop'
@@ -321,7 +327,8 @@ function Sync-WauDefaultMods {
     [CmdletBinding()]
     param (
         [string]$ModsDirectory,
-        [string]$Token
+        [string]$Token,
+        [string]$FallbackMirrorDir
     )
 
     try {
@@ -350,6 +357,11 @@ function Sync-WauDefaultMods {
                 $useBom = $isPs1
                 $encoding = [System.Text.UTF8Encoding]::new($useBom)
                 [System.IO.File]::WriteAllText($targetPath, $normalized, $encoding)
+
+                if (-not [string]::IsNullOrWhiteSpace($FallbackMirrorDir)) {
+                    $mirrorPath = Join-Path -Path $FallbackMirrorDir -ChildPath $item.name
+                    [System.IO.File]::WriteAllText($mirrorPath, $normalized, $encoding)
+                }
 
                 Write-Verbose "Synced default WAU mod file: $($item.name)"
             }
@@ -642,13 +654,19 @@ $effectiveHistoryPath = if (-not [string]::IsNullOrWhiteSpace($HistoryOutputPath
 }
 
 # Step 1: Sync WAU Default Mods & Update mods/index.html
-Sync-WauDefaultMods -ModsDirectory $effectiveModsDir -Token $GitHubToken
+$fallbackModsMirrorDir = if ($isStagedBuild -and $SyncFallbacksToRepo) {
+    Join-Path -Path $repoRoot -ChildPath "mods"
+} else {
+    ""
+}
+Sync-WauDefaultMods -ModsDirectory $effectiveModsDir -Token $GitHubToken -FallbackMirrorDir $fallbackModsMirrorDir
 Update-WauModsIndex -ModsDirectory $effectiveModsDir
 
 # Step 2: Build 3-Layer Excluded Apps List
 Write-Verbose "Generating excluded_apps.txt list."
 
-$layer1 = Get-WauDefaultExclusions -LocalCachePath $CachePath -ReadOnlyCache:$isStagedBuild
+$readOnlyCache = $isStagedBuild -and -not $SyncFallbacksToRepo
+$layer1 = Get-WauDefaultExclusions -LocalCachePath $CachePath -ReadOnlyCache:$readOnlyCache
 $layer2 = Get-UserExclusions -FilePath $UserExcludedAppsPath
 $layer3 = Get-RecentWingetPkgsUpdates -Days $DaysThreshold -Token $GitHubToken
 
