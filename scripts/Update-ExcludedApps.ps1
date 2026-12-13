@@ -286,11 +286,9 @@ function Initialize-SiteStagingDirectory {
     $null = New-Item -Path $DestinationDir -ItemType Directory -Force -ErrorAction Stop
 
     # Root static files
-    foreach ($fileName in @(".nojekyll", "index.html")) {
-        $srcFile = Join-Path -Path $RepoRoot -ChildPath $fileName
-        if (Test-Path -Path $srcFile) {
-            Copy-Item -Path $srcFile -Destination (Join-Path -Path $DestinationDir -ChildPath $fileName) -Force -ErrorAction Stop
-        }
+    $srcIndex = Join-Path -Path $RepoRoot -ChildPath "index.html"
+    if (Test-Path -Path $srcIndex) {
+        Copy-Item -Path $srcIndex -Destination (Join-Path -Path $DestinationDir -ChildPath "index.html") -Force -ErrorAction Stop
     }
 
     # Install directory
