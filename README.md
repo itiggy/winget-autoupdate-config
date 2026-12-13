@@ -41,7 +41,7 @@ The site is built and deployed directly to **GitHub Pages via GitHub Actions** (
 ## 📁 Repository Structure
 
 - [`index.html`](index.html): Web Site Index dashboard & 30-day Sync & Change History viewer served via GitHub Pages.
-- [`mods/`](mods): Custom PowerShell scripts and Winget parameter mods (`*-custom.txt`, `*-override.txt`, `*-arguments.txt`) served via `MODSPATH`.
+- [`mods/`](mods): Custom PowerShell scripts, Winget parameter mods (`*-custom.txt`, `*-override.txt`, `*-arguments.txt`), and tracked fallback copies of Romanitho's default WAU templates/functions (`_*`, refreshed live during each Pages build) served via `MODSPATH`.
 - [`config/user_excluded_apps.txt`](config/user_excluded_apps.txt): File for your permanent custom app exclusions.
 - [`config/default_excluded_apps.txt`](config/default_excluded_apps.txt): Tracked fallback copy of WAU default exclusions.
 - [`install/install.cmd`](install/install.cmd) & [`install/install.ps1`](install/install.ps1): One-click installer scripts configured with remote GitHub Pages URLs.

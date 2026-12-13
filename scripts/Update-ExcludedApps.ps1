@@ -293,16 +293,16 @@ function Initialize-SiteStagingDirectory {
         Copy-Item -Path $srcInstallDir -Destination (Join-Path -Path $DestinationDir -ChildPath "install") -Recurse -Force -ErrorAction Stop
     }
 
-    # Custom mods (exclude generated index.html and _-prefixed synced templates)
+    # Copy all tracked mods (custom mods + tracked _* fallback templates/functions; exclude generated index.html)
     $srcModsDir = Join-Path -Path $RepoRoot -ChildPath "mods"
     $destModsDir = Join-Path -Path $DestinationDir -ChildPath "mods"
     $null = New-Item -Path $destModsDir -ItemType Directory -Force -ErrorAction Stop
 
     if (Test-Path -Path $srcModsDir) {
-        $customModFiles = Get-ChildItem -Path $srcModsDir -File | Where-Object {
-            $_.Name -ne "index.html" -and -not $_.Name.StartsWith("_")
+        $modFiles = Get-ChildItem -Path $srcModsDir -File | Where-Object {
+            $_.Name -ne "index.html"
         }
-        foreach ($modFile in $customModFiles) {
+        foreach ($modFile in $modFiles) {
             Copy-Item -Path $modFile.FullName -Destination (Join-Path -Path $destModsDir -ChildPath $modFile.Name) -Force -ErrorAction Stop
         }
     }
